@@ -206,7 +206,7 @@ const Home = () => {
       </section>
 
       {/* Interactive FAQ Section */}
-      <section className="faq-section section bg-light">
+      <section id="faq" className="faq-section section bg-light">
         <div className="container">
           <div className="section-header text-center">
             <h2>FREQUENTLY ASKED QUESTIONS</h2>

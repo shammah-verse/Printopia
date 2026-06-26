@@ -41,7 +41,7 @@ const Footer = () => {
         <div className="footer-section support">
           <h3>Support</h3>
           <ul>
-            <li><Link to="/faq">Common Questions</Link></li>
+            <li><a href="/#faq">Common Questions</a></li>
             <li><Link to="/shipping">Shipping Policy</Link></li>
             <li><Link to="/returns">Returns & Refunds</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>

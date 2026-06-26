@@ -12,6 +12,8 @@ import Contact from './pages/Contact';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
+import Shipping from './pages/Shipping';
+import Returns from './pages/Returns';
 import PlaceholderPage from './pages/PlaceholderPage';
 import './App.css';
 
@@ -30,9 +32,9 @@ const AnimatedRoutes = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/artists" element={<About />} />
-        <Route path="/faq" element={<PlaceholderPage title="Common Questions" description="Find answers to frequently asked questions about our artwork, shipping, and commissions." />} />
-        <Route path="/shipping" element={<PlaceholderPage title="Shipping Policy" description="Information regarding our complimentary global shipping, crating, and insurance." />} />
-        <Route path="/returns" element={<PlaceholderPage title="Returns & Refunds" description="Our policies on returning artwork and requesting refunds." />} />
+        <Route path="/faq" element={<Home />} />
+        <Route path="/shipping" element={<Shipping />} />
+        <Route path="/returns" element={<Returns />} />
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
       </Routes>
