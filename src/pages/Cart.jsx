@@ -123,9 +123,9 @@ const Cart = () => {
                 <span>TOTAL</span>
                 <span>{total} USD</span>
               </div>
-              <button className="btn-primary" style={{ width: '100%', marginTop: '3rem' }}>
+              <Link to="/checkout" style={{ width: '100%', marginTop: '3rem', display: 'block', textAlign: 'center' }} className="btn-primary">
                 PROCEED TO SECURE CHECKOUT
-              </button>
+              </Link>
               <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                 Encrypted Checkout
@@ -136,9 +136,9 @@ const Cart = () => {
       </div>
 
       {/* Similar Products Section */}
-      <div className="similar-products-section bg-dark">
+      <div className="similar-products-section">
         <div className="container" style={{ padding: '6rem var(--spacing-lg)' }}>
-          <h2 className="text-center text-light" style={{ fontSize: '2rem' }}>YOU MAY ALSO LIKE</h2>
+          <h2 className="text-center" style={{ fontSize: '2rem' }}>YOU MAY ALSO LIKE</h2>
           <div className="gold-line-short mx-auto" style={{ marginBottom: '4rem' }}></div>
           <div className="product-grid">
             {similarProducts.map(product => (

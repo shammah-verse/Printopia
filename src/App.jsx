@@ -14,6 +14,8 @@ import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
 import Shipping from './pages/Shipping';
 import Returns from './pages/Returns';
+import Checkout from './pages/Checkout';
+import Receipt from './pages/Receipt';
 import PlaceholderPage from './pages/PlaceholderPage';
 import './App.css';
 
@@ -35,6 +37,8 @@ const AnimatedRoutes = () => {
         <Route path="/faq" element={<Home />} />
         <Route path="/shipping" element={<Shipping />} />
         <Route path="/returns" element={<Returns />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/receipt" element={<Receipt />} />
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
       </Routes>
