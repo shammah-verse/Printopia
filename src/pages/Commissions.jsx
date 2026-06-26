@@ -57,7 +57,7 @@ const Commissions = () => {
             <div className="commissions-info">
               <h2>THE PROCESS</h2>
               <div className="gold-line-short"></div>
-              <p style={{ marginBottom: '3rem', color: '#555', fontSize: '1.1rem' }}>
+              <p style={{ marginBottom: '3rem', color: 'var(--text-muted)', fontSize: '1.1rem' }}>
                 Collaborate directly with our master artists to bring your concept to life. 
                 Our commission process is highly personalized, ensuring the final piece perfectly resonates with your space.
               </p>
