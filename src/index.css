@@ -24,6 +24,15 @@
   --container-width: 1400px; /* Wider for cinematic feel */
 }
 
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-cream: #0c0f1a; /* Dark background instead of cream */
+  --text-dark: #faf9f6; /* Light text instead of dark */
+  --primary-dark: #070911; /* Even darker for contrast */
+  --bg-darker: #05060b;
+  --text-muted: #a0a0a0;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
