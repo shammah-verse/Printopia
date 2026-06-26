@@ -13,12 +13,12 @@ const Checkout = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
 
   const handleWhatsAppOrder = () => {
-    const text = `Hello Printopia, I would like to place an order.\n\nOrder Details:\n${cart.map(item => `${item.quantity}x ${item.title}`).join('\n')}\n\nTotal: ${total} USD`;
+    const text = `Hello Printopia, I would like to place an order.\n\nOrder Details:\n${cart.map(item => `${item.quantity}x ${item.title}`).join('\n')}\n\nTotal: ${total} KES`;
     window.open(`https://wa.me/254700000000?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  const shipping = subtotal > 0 ? 50 : 0;
+  const shipping = 0; // Free delivery in Nairobi
   const total = subtotal + shipping;
 
   const handleSubmit = (e) => {
@@ -167,22 +167,22 @@ const Checkout = () => {
               {cart.map(item => (
                 <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', fontSize: '0.9rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>{item.quantity}x {item.title}</span>
-                  <span style={{ color: 'var(--text-dark)' }}>{item.price * item.quantity} USD</span>
+                  <span style={{ color: 'var(--text-dark)' }}>{item.price * item.quantity} KES</span>
                 </div>
               ))}
             </div>
             <div className="summary-row">
               <span>Subtotal</span>
-              <span>{subtotal} USD</span>
+              <span>{subtotal} KES</span>
             </div>
             <div className="summary-row">
               <span>Shipping</span>
-              <span>{shipping === 0 ? 'Complimentary' : `${shipping} USD`}</span>
+              <span>{shipping === 0 ? 'Free' : `${shipping} KES`}</span>
             </div>
             <div className="gold-line" style={{ margin: '1.5rem 0' }}></div>
             <div className="summary-row summary-total">
               <span>TOTAL</span>
-              <span>{total} USD</span>
+              <span>{total} KES</span>
             </div>
           </div>
         </div>

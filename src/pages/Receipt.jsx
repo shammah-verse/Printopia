@@ -67,7 +67,7 @@ const Receipt = () => {
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{item.artist} &middot; Qty: {item.quantity}</p>
                 </div>
                 <div style={{ color: 'var(--text-dark)' }}>
-                  {item.price * item.quantity} USD
+                  {item.price * item.quantity} KES
                 </div>
               </div>
             ))}
@@ -75,16 +75,16 @@ const Receipt = () => {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
             <span style={{ color: 'var(--text-muted)' }}>Subtotal</span>
-            <span style={{ color: 'var(--text-dark)' }}>{orderData.subtotal} USD</span>
+            <span style={{ color: 'var(--text-dark)' }}>{orderData.subtotal} KES</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
             <span style={{ color: 'var(--text-muted)' }}>Shipping</span>
-            <span style={{ color: 'var(--text-dark)' }}>{orderData.shipping === 0 ? 'Complimentary' : `${orderData.shipping} USD`}</span>
+            <span style={{ color: 'var(--text-dark)' }}>{orderData.shipping === 0 ? 'Free' : `${orderData.shipping} KES`}</span>
           </div>
           <div className="gold-line" style={{ margin: '1.5rem 0' }}></div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.4rem', fontWeight: '600', color: 'var(--text-dark)' }}>
             <span>Total Paid</span>
-            <span>{orderData.total} USD</span>
+            <span>{orderData.total} KES</span>
           </div>
         </div>
 

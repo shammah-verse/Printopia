@@ -10,30 +10,27 @@ const similarProducts = [
   {
     id: 'art-sim-01',
     title: 'Echoes of the Ancestors',
-    artist: 'Chidi Eze',
-    category: 'Original Painting',
-    price: 340,
-    currency: 'USD',
+    category: 'Normal Print Art',
+    price: 300,
+    currency: 'KES',
     inStock: true,
     images: ['https://placehold.co/600x800/111524/e5b97d?text=Echoes']
   },
   {
     id: 'art-sim-02',
     title: 'Golden Sands',
-    artist: 'Amara Okafor',
-    category: 'Limited Edition',
-    price: 280,
-    currency: 'USD',
+    category: 'Own Photo Print',
+    price: 500,
+    currency: 'KES',
     inStock: true,
     images: ['https://placehold.co/600x800/234b3e/faf9f6?text=Sands']
   },
   {
     id: 'art-sim-03',
     title: 'Urban Rhythm',
-    artist: 'Kwame Mensah',
-    category: 'Photography',
-    price: 190,
-    currency: 'USD',
+    category: 'Pencil & Painted Arts',
+    price: 3500,
+    currency: 'KES',
     inStock: false,
     images: ['https://placehold.co/600x800/0a0d16/ffffff?text=Rhythm']
   }
@@ -43,7 +40,7 @@ const Cart = () => {
   const { cart, updateCartQuantity, removeFromCart } = useShop();
 
   const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  const shipping = subtotal > 0 ? 50 : 0;
+  const shipping = 0; // Free delivery in Nairobi
   const total = subtotal + shipping;
 
   return (
@@ -112,16 +109,16 @@ const Cart = () => {
               <h3 className="uppercase-spaced" style={{ borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '1rem', marginBottom: '2rem' }}>INVOICE SUMMARY</h3>
               <div className="summary-row">
                 <span>Subtotal</span>
-                <span>{subtotal} USD</span>
+                <span>{subtotal} KES</span>
               </div>
               <div className="summary-row">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? 'Complimentary' : `${shipping} USD`}</span>
+                <span>{shipping === 0 ? 'Free' : `${shipping} KES`}</span>
               </div>
               <div className="gold-line" style={{ margin: '1.5rem 0' }}></div>
               <div className="summary-row summary-total">
                 <span>TOTAL</span>
-                <span>{total} USD</span>
+                <span>{total} KES</span>
               </div>
               <Link to="/checkout" style={{ width: '100%', marginTop: '3rem', display: 'block', textAlign: 'center' }} className="btn-primary">
                 PROCEED TO SECURE CHECKOUT
