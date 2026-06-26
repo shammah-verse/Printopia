@@ -56,44 +56,29 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-bg">
-          <img src="https://placehold.co/1920x1080/111524/e5b97d?text=African+Art+Masterpieces" alt="African Art Background" />
-          <div className="hero-overlay"></div>
-        </div>
+      <section className="hero bg-dark">
         <div className="container hero-container">
-          
           <motion.div 
             className="hero-content"
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            style={{ flex: 1, maxWidth: '600px' }}
           >
-            <h1 className="hero-title">CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
-            <div className="gold-line-short hero-line"></div>
-            <p className="tagline hero-subtitle">
-              Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.
-            </p>
+            <h1>CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
+            <div className="gold-line-short"></div>
+            <p className="tagline">Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.</p>
             <div className="hero-ctas">
               <Link to="/gallery" className="btn-primary">EXPLORE COLLECTION</Link>
-              <Link to="/commissions" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#fff' }}>CUSTOM ART</Link>
             </div>
           </motion.div>
-
           <motion.div 
             className="hero-image-wrapper"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
           >
-            <img 
-              src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" 
-              alt="Featured African Art" 
-              className="hero-image-floating"
-            />
+            <img src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" alt="Featured African Art" className="hero-image" />
           </motion.div>
-
         </div>
       </section>
 
@@ -186,44 +171,6 @@ const Home = () => {
         </div>
       </section>
       
-      {/* Artist Spotlight Section */}
-      <section className="artist-spotlight section">
-        <div className="container">
-          <div className="spotlight-container">
-            <motion.div 
-              className="spotlight-image-col"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <div className="spotlight-frame">
-                <img src="https://placehold.co/800x1000/234b3e/faf9f6?text=Artist+At+Work" alt="Artist at work" className="spotlight-img" />
-                <div className="spotlight-badge">FEATURED ARTIST</div>
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              className="spotlight-content-col"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              <h4 className="uppercase-spaced text-gold">Behind the Canvas</h4>
-              <h2>MEET AMARA OKAFOR</h2>
-              <div className="gold-line-short" style={{ margin: '1.5rem 0' }}></div>
-              <p className="spotlight-bio">
-                "My work is a bridge between the ancient traditions of my ancestors and the pulsating rhythm of modern life. I paint to preserve our stories, translating oral histories into vivid, tangible textures."
-              </p>
-              <p className="spotlight-desc">
-                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, her pieces bring warmth and profound cultural narrative to any contemporary space.
-              </p>
-              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HER COLLECTION</Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="cta-section-premium">

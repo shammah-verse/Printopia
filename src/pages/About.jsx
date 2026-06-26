@@ -28,40 +28,40 @@ const About = () => {
         </motion.div>
       </section>
 
-      {/* Story Section */}
-      <section className="section bg-light">
+      {/* Artist Spotlight Section */}
+      <section className="artist-spotlight section">
         <div className="container">
-          <div className="story-grid">
+          <div className="spotlight-container">
             <motion.div 
-              className="story-text"
-              initial={{ opacity: 0, x: -30 }}
+              className="spotlight-image-col"
+              initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <h2>PRESERVING HERITAGE<br/>THROUGH CANVAS</h2>
-              <div className="gold-line-short" style={{ margin: '1.5rem 0' }}></div>
-              <p>
-                Founded in 2026, Printopia emerged from a profound desire to showcase the incredible depth, warmth, and resilience of African art to the world. We believe that every stroke of paint carries the heartbeat of our ancestors and the vibrant pulse of contemporary life.
-              </p>
-              <p>
-                We travel across the continent to find master painters and emerging visionaries. By curating a strictly premium collection of original paintings and limited edition prints, we ensure that the stories of our diaspora are preserved in the most luxurious and enduring formats possible.
-              </p>
-              <div style={{ marginTop: '3rem' }}>
-                <Link to="/gallery" className="btn-primary">EXPLORE THE COLLECTION</Link>
+              <div className="spotlight-frame">
+                <img src="https://placehold.co/800x1000/234b3e/faf9f6?text=Artist+At+Work" alt="Artist at work" className="spotlight-img" />
+                <div className="spotlight-badge">FEATURED ARTIST</div>
               </div>
             </motion.div>
             
             <motion.div 
-              className="story-image-col"
-              initial={{ opacity: 0, x: 30 }}
+              className="spotlight-content-col"
+              initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <div className="story-image-wrapper">
-                <img src="https://placehold.co/600x800/234b3e/faf9f6?text=Gallery+Curation" alt="Curating Art" className="story-img" />
-              </div>
+              <h4 className="uppercase-spaced text-gold">Behind the Canvas</h4>
+              <h2>MEET AMARA OKAFOR</h2>
+              <div className="gold-line-short" style={{ margin: '1.5rem 0' }}></div>
+              <p className="spotlight-bio">
+                "My work is a bridge between the ancient traditions of my ancestors and the pulsating rhythm of modern life. I paint to preserve our stories, translating oral histories into vivid, tangible textures."
+              </p>
+              <p className="spotlight-desc">
+                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, her pieces bring warmth and profound cultural narrative to any contemporary space.
+              </p>
+              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HER COLLECTION</Link>
             </motion.div>
           </div>
         </div>
