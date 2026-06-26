@@ -88,11 +88,14 @@
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 1.5rem;
   padding: 2rem var(--spacing-lg);
   color: #a0a0a0;
   font-size: 0.9rem;
+  text-align: center;
 }
 
 .social-links {

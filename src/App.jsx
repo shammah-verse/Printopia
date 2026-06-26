@@ -10,6 +10,7 @@ import Commissions from './pages/Commissions';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
+import PlaceholderPage from './pages/PlaceholderPage';
 import './App.css';
 
 const AnimatedRoutes = () => {
@@ -24,6 +25,12 @@ const AnimatedRoutes = () => {
         <Route path="/commissions" element={<Commissions />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/about" element={<PlaceholderPage title="About Us" description="Learn more about the story behind Printopia and our mission to celebrate African culture." />} />
+        <Route path="/contact" element={<PlaceholderPage title="Contact Us" description="Get in touch with our team for any inquiries or support." />} />
+        <Route path="/artists" element={<PlaceholderPage title="Our Artists" description="Meet the talented creators behind our stunning collection." />} />
+        <Route path="/faq" element={<PlaceholderPage title="Common Questions" description="Find answers to frequently asked questions about our artwork, shipping, and commissions." />} />
+        <Route path="/shipping" element={<PlaceholderPage title="Shipping Policy" description="Information regarding our complimentary global shipping, crating, and insurance." />} />
+        <Route path="/returns" element={<PlaceholderPage title="Returns & Refunds" description="Our policies on returning artwork and requesting refunds." />} />
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
       </Routes>
