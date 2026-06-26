@@ -24,7 +24,7 @@ const generateMockProducts = () => {
 };
 
 const allProducts = generateMockProducts();
-const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE = 10;
 
 const Gallery = () => {
   const [currentPage, setCurrentPage] = useState(1);

@@ -4,49 +4,28 @@ import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import './Home.css';
 
-// Sample mock data for featured collections
-const featuredProducts = [
-  {
-    id: "art-001",
-    title: "Maasai Heritage II",
-    artist: "Amara Okafor",
-    category: "Original Painting",
-    price: 450,
-    currency: "USD",
-    inStock: true,
-    images: ["https://placehold.co/600x800/1a1f3a/d4a574?text=Artwork+1"]
-  },
-  {
-    id: "art-002",
-    title: "Desert Sunset",
-    artist: "Chidi Eze",
-    category: "Limited Edition",
-    price: 320,
-    currency: "USD",
-    inStock: true,
-    images: ["https://placehold.co/600x800/2d5f4f/FFF?text=Artwork+2"]
-  },
-  {
-    id: "art-003",
-    title: "Rhythm of the Drums",
-    artist: "Nneka Diallo",
-    category: "Custom Piece",
-    price: 850,
-    currency: "USD",
-    inStock: false,
-    images: ["https://placehold.co/600x800/d4a574/1a1f3a?text=Artwork+3"]
-  },
-  {
-    id: "art-004",
-    title: "Ancestral Voices",
-    artist: "Amara Okafor",
-    category: "Original Painting",
-    price: 500,
-    currency: "USD",
-    inStock: true,
-    images: ["https://placehold.co/600x800/1a1f3a/FFF?text=Artwork+4"]
+// Generate exactly 10 mock data products for featured collections
+const generateFeaturedProducts = () => {
+  const products = [];
+  const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
+  const categories = ["Original Painting", "Limited Edition", "Custom Piece", "Photography"];
+  
+  for (let i = 1; i <= 10; i++) {
+    products.push({
+      id: `art-00${i}`,
+      title: `Curated Masterpiece ${i}`,
+      artist: artists[i % artists.length],
+      category: categories[i % categories.length],
+      price: 250 + (i * 25),
+      currency: "USD",
+      inStock: i % 4 !== 0,
+      images: [`https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Masterpiece+${i}`]
+    });
   }
-];
+  return products;
+};
+
+const featuredProducts = generateFeaturedProducts();
 
 const faqData = [
   {
