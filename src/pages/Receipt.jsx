@@ -6,17 +6,13 @@ import { useShop } from '../context/ShopContext';
 const Receipt = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { clearCart } = useShop();
   const orderData = location.state?.orderData;
 
   useEffect(() => {
     if (!orderData) {
       navigate('/cart');
-    } else {
-      // Clear cart once order is successful
-      clearCart();
     }
-  }, [orderData, navigate, clearCart]);
+  }, [orderData, navigate]);
 
   if (!orderData) return null;
 

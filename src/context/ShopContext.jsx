@@ -43,6 +43,10 @@ export const ShopProvider = ({ children }) => {
     setCart((prevCart) => prevCart.filter(item => item.id !== productId));
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   const toggleWishlist = (product) => {
     setWishlist((prevWishlist) => {
       const existing = prevWishlist.find(item => item.id === product.id);
@@ -63,6 +67,7 @@ export const ShopProvider = ({ children }) => {
       addToCart,
       updateCartQuantity,
       removeFromCart,
+      clearCart,
       toggleWishlist
     }}>
       {children}

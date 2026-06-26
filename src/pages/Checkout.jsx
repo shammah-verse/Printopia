@@ -28,8 +28,7 @@ const Checkout = () => {
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
-      // We could clear the cart here: clearCart();
-      // But we will leave it for now or assume checkout clears it
+      clearCart();
       navigate('/receipt', { state: { orderData: { cart, total, subtotal, shipping, orderId: 'PRT-' + Math.floor(100000 + Math.random() * 900000) } } });
     }, 2000);
   };
