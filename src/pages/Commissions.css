@@ -85,14 +85,14 @@
 }
 
 .step-content p {
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 /* Premium Form */
 .premium-form-card {
-  background: #fff;
+  background: var(--bg-cream);
   padding: 3rem;
   border-radius: 8px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
@@ -130,7 +130,7 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(0,0,0,0.2);
+  border-bottom: 1px solid var(--text-muted);
   padding: 1rem 0 0.5rem;
   font-size: 1rem;
   font-family: var(--font-body);
@@ -154,7 +154,7 @@
   position: absolute;
   top: 1rem;
   left: 0;
-  color: #999;
+  color: var(--text-muted);
   font-size: 1rem;
   pointer-events: none;
   transition: all 0.3s ease;
@@ -177,7 +177,7 @@
 .premium-form select ~ label {
   top: -0.5rem !important;
   font-size: 0.75rem !important;
-  color: #999 !important;
+  color: var(--text-muted) !important;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -210,7 +210,7 @@
 }
 
 .form-success p {
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 2rem;
 }
 

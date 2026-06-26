@@ -33,22 +33,22 @@ const Returns = () => {
             style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}
           >
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Our Authenticity Guarantee</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Our Authenticity Guarantee</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 Every artwork from Printopia is accompanied by a digitally-verifiable Certificate of Authenticity signed by the artist. We stand behind the quality and provenance of every piece in our collection.
               </p>
             </div>
 
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Returns Policy</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Returns Policy</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 If an artwork does not perfectly suit your space, you may initiate a return within <strong>14 days of delivery</strong>. The piece must be returned in its original condition and packaging. Due to the sensitive nature of original artworks, return crating and shipping costs are the responsibility of the collector.
               </p>
             </div>
 
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Refunds Process</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Refunds Process</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 Upon receiving and inspecting the returned artwork, we will issue a full refund to your original payment method within 5-7 business days. Custom commissions are deeply personal and are non-refundable once the final sketches have been approved.
               </p>
             </div>

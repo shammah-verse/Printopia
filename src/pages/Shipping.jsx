@@ -33,22 +33,22 @@ const Shipping = () => {
             style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}
           >
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Global Complimentary Shipping</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Global Complimentary Shipping</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 We believe that acquiring a masterpiece should be a seamless experience. Printopia offers complimentary, fully-insured global shipping on all original paintings and limited edition prints.
               </p>
             </div>
 
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Professional Crating</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Professional Crating</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 Every original artwork is carefully packaged in custom-built, museum-grade wooden crates to ensure its complete protection during transit. Prints are shipped flat in reinforced archival folios.
               </p>
             </div>
 
             <div>
-              <h2 style={{ color: 'var(--primary-dark)', marginBottom: '1rem' }}>Delivery Timelines</h2>
-              <p style={{ color: '#555', fontSize: '1.1rem', lineHeight: '1.8' }}>
+              <h2 style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>Delivery Timelines</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.8' }}>
                 <strong>Local (Nairobi CBD):</strong> Free same-day delivery via our white-glove courier service. <br/>
                 <strong>Africa:</strong> 3-5 business days. <br/>
                 <strong>International:</strong> 7-14 business days, depending on customs processing in the destination country.

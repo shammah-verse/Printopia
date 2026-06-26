@@ -59,7 +59,7 @@
 
 .hero-content .tagline {
   font-size: 1.5rem;
-  color: #a0a0a0;
+  color: var(--text-muted);
   margin-bottom: 2.5rem;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .feature-card p {
-  color: #666;
+  color: var(--text-muted);
 }
 
 /* FAQ Section */
@@ -142,7 +142,7 @@
 .faq-question h3 {
   font-size: 1.1rem;
   margin: 0;
-  color: var(--primary-dark);
+  color: var(--text-dark);
   font-family: var(--font-body);
   font-weight: 500;
 }
@@ -162,7 +162,7 @@
 
 .faq-answer {
   padding-top: 1rem;
-  color: #666;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
