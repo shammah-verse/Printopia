@@ -33,6 +33,11 @@
   --text-muted: #a0a0a0;
 }
 
+[data-theme="dark"] .glass-panel {
+  background: rgba(17, 21, 36, 0.75);
+  border: 1px solid rgba(229, 185, 125, 0.15);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

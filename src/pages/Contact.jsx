@@ -71,7 +71,7 @@ const Contact = () => {
                 </div>
                 <div className="info-content">
                   <h4>Location</h4>
-                  <p>Kenya National Archives<br/>Nairobi CBD, Kenya<br/><span className="text-gold" style={{fontSize: '0.9em'}}>* Free Deliveries Here</span></p>
+                  <p>Nairobi CBD, Kenya<br/><span className="text-gold" style={{fontSize: '0.9em'}}>Deliveries are done for free in Nairobi CBD</span></p>
                 </div>
               </div>
               
@@ -160,20 +160,6 @@ const Contact = () => {
             
           </div>
         </div>
-      </section>
-      
-      {/* Visual Map */}
-      <section className="map-placeholder">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d15955.27744436814!2d36.81471196162383!3d-1.2828476686370425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d65bf3f8e5%3A0xc3f1dc214150df2c!2sKenya%20National%20Archives!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" 
-          width="100%" 
-          height="100%" 
-          style={{ border: 0 }} 
-          allowFullScreen="" 
-          loading="lazy" 
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Kenya National Archives Location"
-        ></iframe>
       </section>
     </div>
   );
