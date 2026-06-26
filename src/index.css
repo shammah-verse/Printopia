@@ -186,3 +186,31 @@ button {
   background-color: var(--accent-gold);
   color: var(--primary-dark);
 }
+
+/* Grids */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 3rem;
+  width: 100%;
+}
+
+/* Global Responsiveness */
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+  
+  h1 { font-size: 2.5rem !important; }
+  h2 { font-size: 2rem !important; }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+}
+
