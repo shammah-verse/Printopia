@@ -19,7 +19,7 @@ const Header = () => {
         <nav className="nav-center">
           <Link to="/" className="nav-link">HOME</Link>
           <Link to="/gallery" className="nav-link">GALLERY</Link>
-          <Link to="/commissions" className="nav-link">CUSTOM COMMISSIONS</Link>
+          <Link to="/commissions" className="nav-link">CUSTOM ART</Link>
           <Link to="/about" className="nav-link">ABOUT</Link>
           <Link to="/contact" className="nav-link">CONTACT</Link>
         </nav>

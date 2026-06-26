@@ -7,6 +7,7 @@ import Toast from './components/Toast';
 import Home from './pages/Home';
 import Gallery from './pages/Gallery';
 import Commissions from './pages/Commissions';
+import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
 import './App.css';
@@ -19,6 +20,7 @@ const AnimatedRoutes = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/commissions" element={<Commissions />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/wishlist" element={<Wishlist />} />
