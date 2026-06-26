@@ -56,28 +56,28 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="hero bg-dark">
+      <section className="hero">
+        <div className="hero-bg">
+          <img src="https://placehold.co/1920x1080/111524/e5b97d?text=African+Art+Masterpieces" alt="African Art Background" />
+          <div className="hero-overlay"></div>
+        </div>
         <div className="container hero-container">
           <motion.div 
-            className="hero-content"
-            initial={{ opacity: 0, y: 30 }}
+            className="hero-content text-center mx-auto"
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            style={{ maxWidth: '800px', position: 'relative', zIndex: 2 }}
           >
-            <h1>CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
-            <div className="gold-line-short"></div>
-            <p className="tagline">Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.</p>
-            <div className="hero-ctas">
+            <h1 style={{ fontSize: '4.5rem', color: '#fff' }}>CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
+            <div className="gold-line-short mx-auto" style={{ margin: '2rem auto' }}></div>
+            <p className="tagline" style={{ color: 'rgba(255,255,255,0.9)', marginBottom: '3rem' }}>
+              Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.
+            </p>
+            <div className="hero-ctas" style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
               <Link to="/gallery" className="btn-primary">EXPLORE COLLECTION</Link>
+              <Link to="/commissions" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#fff' }}>CUSTOM ART</Link>
             </div>
-          </motion.div>
-          <motion.div 
-            className="hero-image-wrapper"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-          >
-            <img src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" alt="Featured African Art" className="hero-image" />
           </motion.div>
         </div>
       </section>

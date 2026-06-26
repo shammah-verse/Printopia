@@ -18,64 +18,42 @@
 /* Hero Section */
 .hero {
   position: relative;
-  overflow: hidden;
-  min-height: calc(100vh - 80px); /* Fill the viewport minus header */
+  min-height: 100vh; /* Full viewport height */
   display: flex;
   align-items: center;
-  padding: 2rem 0; /* Reduced padding */
+  justify-content: center;
+  overflow: hidden;
+  margin-top: -80px; /* Offset the header to go truly full screen */
+  padding-top: 80px; /* Push content back down below header */
 }
 
-.hero::after {
-  content: '';
+.hero-bg {
   position: absolute;
   top: 0;
-  right: 0;
-  bottom: 0;
-  width: 50%;
-  background: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z" fill="%23d4a574" fill-opacity="0.05" fill-rule="evenodd"/></svg>');
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
 }
 
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 21, 36, 0.7); /* Dark premium overlay */
+}
+
 .hero-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4rem;
   position: relative;
   z-index: 1;
-}
-
-.hero-content {
-  flex: 1;
-  max-width: 600px;
-}
-
-.hero-content h1 {
-  font-size: 4.5rem;
-  line-height: 1.05;
-  margin-bottom: 1.5rem;
-  letter-spacing: -1px;
-}
-
-.hero-content .tagline {
-  font-size: 1.5rem;
-  color: #a0a0a0;
-  margin-bottom: 2.5rem;
-}
-
-.hero-image-wrapper {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hero-image {
-  max-width: 100%;
-  height: 600px;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 0;
-  box-shadow: 20px 20px 60px rgba(0,0,0,0.15);
 }
 
 /* Why Choose Us */
@@ -318,42 +296,27 @@
 }
 
 @media (max-width: 992px) {
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-    gap: 2rem;
-  }
-  
   .hero-content h1 {
-    font-size: 3.5rem;
-  }
-  
-  .hero-image-wrapper {
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .hero-image {
-    height: 400px;
-  }
-  
-  .hero::after {
-    display: none;
+    font-size: 3.5rem !important;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
-    padding: 6rem 0 4rem;
+    min-height: 100vh;
   }
   
   .hero-content h1 {
-    font-size: 2.5rem;
+    font-size: 2.5rem !important;
   }
   
   .hero-content .tagline {
-    font-size: 1.2rem;
+    font-size: 1.1rem !important;
+  }
+  
+  .hero-ctas {
+    flex-direction: column;
+    gap: 1rem !important;
   }
   
   .cta-section-premium {
