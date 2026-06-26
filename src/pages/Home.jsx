@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
@@ -48,7 +48,32 @@ const featuredProducts = [
   }
 ];
 
+const faqData = [
+  {
+    question: "Do you ship internationally?",
+    answer: "Yes, we provide complimentary global shipping on all orders over $500. Each artwork is securely crated, fully insured, and tracked until it arrives safely at your door."
+  },
+  {
+    question: "Are the artworks framed?",
+    answer: "Original paintings are shipped rolled in secure tubes to protect the canvas, unless otherwise specified. Limited edition prints come unframed with a standard gallery-white border for easy framing."
+  },
+  {
+    question: "How do custom commissions work?",
+    answer: "You can schedule a consultation with one of our featured artists. We will discuss your vision, preferred medium, and dimensions. Once approved, the artist will create a bespoke piece specifically for your space."
+  },
+  {
+    question: "What is your return policy?",
+    answer: "We offer a 14-day return window for all non-commissioned pieces. The artwork must be returned in its original condition and packaging. Custom commissions are final sale."
+  }
+];
+
 const Home = () => {
+  const [activeFaq, setActiveFaq] = useState(null);
+
+  const toggleFaq = (index) => {
+    setActiveFaq(activeFaq === index ? null : index);
+  };
+
   return (
     <div className="home-page">
       {/* Hero Section */}
@@ -163,6 +188,85 @@ const Home = () => {
           
           <div className="text-center" style={{ marginTop: '3rem' }}>
             <Link to="/gallery" className="btn-secondary">VIEW FULL GALLERY</Link>
+          </div>
+        </div>
+      </section>
+      
+      {/* Artist Spotlight Section */}
+      <section className="artist-spotlight section">
+        <div className="container">
+          <div className="spotlight-container">
+            <motion.div 
+              className="spotlight-image-col"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="spotlight-frame">
+                <img src="https://placehold.co/800x1000/234b3e/faf9f6?text=Artist+At+Work" alt="Artist at work" className="spotlight-img" />
+                <div className="spotlight-badge">FEATURED ARTIST</div>
+              </div>
+            </motion.div>
+            
+            <motion.div 
+              className="spotlight-content-col"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              <h4 className="uppercase-spaced text-gold">Behind the Canvas</h4>
+              <h2>MEET AMARA OKAFOR</h2>
+              <div className="gold-line-short" style={{ margin: '1.5rem 0' }}></div>
+              <p className="spotlight-bio">
+                "My work is a bridge between the ancient traditions of my ancestors and the pulsating rhythm of modern life. I paint to preserve our stories, translating oral histories into vivid, tangible textures."
+              </p>
+              <p className="spotlight-desc">
+                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, her pieces bring warmth and profound cultural narrative to any contemporary space.
+              </p>
+              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HER COLLECTION</Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive FAQ Section */}
+      <section className="faq-section section bg-light">
+        <div className="container">
+          <div className="section-header text-center">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+            <div className="gold-line-short mx-auto"></div>
+          </div>
+          
+          <div className="faq-container">
+            {faqData.map((faq, index) => (
+              <div 
+                key={index} 
+                className={`faq-item ${activeFaq === index ? 'active' : ''}`}
+                onClick={() => toggleFaq(index)}
+              >
+                <div className="faq-question">
+                  <h3>{faq.question}</h3>
+                  <div className="faq-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
+                      <path d={activeFaq === index ? "M5 12h14" : "M12 5v14M5 12h14"} />
+                    </svg>
+                  </div>
+                </div>
+                <motion.div 
+                  className="faq-answer-wrapper"
+                  initial={false}
+                  animate={{ 
+                    height: activeFaq === index ? 'auto' : 0,
+                    opacity: activeFaq === index ? 1 : 0
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <p className="faq-answer">{faq.answer}</p>
+                </motion.div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
