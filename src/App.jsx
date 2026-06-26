@@ -16,6 +16,10 @@ import Shipping from './pages/Shipping';
 import Returns from './pages/Returns';
 import Checkout from './pages/Checkout';
 import Receipt from './pages/Receipt';
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminOrders from './pages/admin/AdminOrders';
 import PlaceholderPage from './pages/PlaceholderPage';
 import './App.css';
 
@@ -39,6 +43,14 @@ const AnimatedRoutes = () => {
         <Route path="/returns" element={<Returns />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/receipt" element={<Receipt />} />
+        
+        {/* Admin Routes */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="orders" element={<AdminOrders />} />
+        </Route>
+        
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
       </Routes>
@@ -46,17 +58,30 @@ const AnimatedRoutes = () => {
   );
 };
 
+const MainLayout = ({ children }) => {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
+
+  if (isAdmin) {
+    return <AnimatedRoutes />;
+  }
+
+  return (
+    <div className="app-container">
+      <Header />
+      <main className="main-content">
+        <AnimatedRoutes />
+      </main>
+      <Footer />
+      <Toast />
+    </div>
+  );
+};
+
 function App() {
   return (
     <Router>
-      <div className="app-container">
-        <Header />
-        <main className="main-content">
-          <AnimatedRoutes />
-        </main>
-        <Footer />
-        <Toast />
-      </div>
+      <MainLayout />
     </Router>
   );
 }
