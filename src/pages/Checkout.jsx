@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
 import './Cart.css'; // Reuse cart styles
+import './Commissions.css'; // Premium form styles
 
 const Checkout = () => {
   const { cart, clearCart } = useShop();
