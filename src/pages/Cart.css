@@ -136,12 +136,12 @@
 }
 
 .summary-row span:last-child {
-  color: var(--primary-dark);
+  color: var(--text-dark);
 }
 
 .summary-total {
   font-weight: 600;
-  color: var(--primary-dark);
+  color: var(--text-dark);
   font-size: 1.3rem;
   margin-top: 0.5rem;
 }
