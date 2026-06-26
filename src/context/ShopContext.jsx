@@ -30,6 +30,15 @@ export const ShopProvider = ({ children }) => {
     showToast(`${product.title} added to cart`);
   };
 
+  const updateCartQuantity = (productId, newQuantity) => {
+    if (newQuantity < 1) return;
+    setCart((prevCart) => 
+      prevCart.map(item => 
+        item.id === productId ? { ...item, quantity: newQuantity } : item
+      )
+    );
+  };
+
   const removeFromCart = (productId) => {
     setCart((prevCart) => prevCart.filter(item => item.id !== productId));
   };
@@ -52,6 +61,7 @@ export const ShopProvider = ({ children }) => {
       wishlist,
       toast,
       addToCart,
+      updateCartQuantity,
       removeFromCart,
       toggleWishlist
     }}>
