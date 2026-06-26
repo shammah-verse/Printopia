@@ -1,63 +1,85 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
 import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart, toggleWishlist, wishlist } = useShop();
   const navigate = useNavigate();
+  const [isHovered, setIsHovered] = useState(false);
+
   const isWishlisted = wishlist.some(item => item.id === product.id);
 
+  const handleCardClick = (e) => {
+    // Only navigate if we aren't clicking a button
+    if (!e.target.closest('button')) {
+      navigate(`/product/${product.id}`);
+    }
+  };
+
   return (
-    <div className="product-card">
-      <div className="product-image-container">
+    <div 
+      className="product-card-modern"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleCardClick}
+    >
+      <div className="card-image-wrapper">
         {product.category && (
-          <div className="product-badge glass-panel">{product.category}</div>
+          <div className="card-badge glass-panel-light">
+            {product.category}
+          </div>
         )}
+        
         <img 
-          src={product.images && product.images[0] ? product.images[0] : 'https://placehold.co/600x800/111524/e5b97d?text=Artwork'} 
+          src={product.images ? product.images[0] : `https://placehold.co/600x800/111524/e5b97d?text=Artwork`} 
           alt={product.title} 
-          className="product-image" 
+          className="card-image"
         />
-        <div className="product-overlay glass-panel-dark">
+
+        {/* Hover Gradient Overlay */}
+        <div className={`card-gradient-overlay ${isHovered ? 'active' : ''}`}></div>
+
+        {/* Action Buttons (Gliding up) */}
+        <div className={`card-actions ${isHovered ? 'active' : ''}`}>
           <button 
-            className="btn-overlay btn-view" 
-            onClick={() => navigate(`/product/${product.id}`)}
+            className="card-btn btn-view-art"
+            onClick={(e) => { e.stopPropagation(); navigate(`/product/${product.id}`); }}
           >
             VIEW ARTWORK
           </button>
           <button 
-            className="btn-overlay btn-add-cart" 
-            onClick={() => addToCart(product)}
+            className="card-btn btn-add-cart-icon"
+            onClick={(e) => { e.stopPropagation(); addToCart(product); }}
             disabled={!product.inStock}
+            title={product.inStock ? "Add to Cart" : "Out of Stock"}
           >
-            {product.inStock ? 'ADD TO CART' : 'OUT OF STOCK'}
-          </button>
-        </div>
-      </div>
-      
-      <div className="product-info">
-        <div className="product-header">
-          <div>
-            <h3 className="product-title"><Link to={`/product/${product.id}`}>{product.title}</Link></h3>
-            <p className="product-artist">{product.artist}</p>
-          </div>
-          <button 
-            className={`btn-wishlist ${isWishlisted ? 'active' : ''}`} 
-            aria-label="Save to wishlist"
-            onClick={() => toggleWishlist(product)}
-          >
-            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="1.5" fill={isWishlisted ? "currentColor" : "none"}>
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
           </button>
         </div>
-        
-        <div className="product-footer">
-          <p className="product-price">{product.price} {product.currency}</p>
-          <span className={`product-status ${product.inStock ? 'in-stock' : 'made-to-order'}`}>
-            {product.inStock ? 'AVAILABLE' : 'MADE TO ORDER'}
-          </span>
+
+        {/* Wishlist Icon - Always top right */}
+        <button 
+          className={`wishlist-toggle ${isWishlisted ? 'active' : ''}`}
+          onClick={(e) => { e.stopPropagation(); toggleWishlist(product); }}
+          aria-label="Toggle wishlist"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" fill={isWishlisted ? "currentColor" : "none"}>
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div className="card-details">
+        <h3 className="card-title">{product.title}</h3>
+        <p className="card-artist">by {product.artist}</p>
+        <div className="card-footer">
+          <p className="card-price">{product.price} {product.currency}</p>
+          {!product.inStock && <span className="card-stock-badge">OUT OF STOCK</span>}
         </div>
       </div>
     </div>

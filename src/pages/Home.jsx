@@ -168,20 +168,33 @@ const Home = () => {
       </section>
       
       {/* CTA Section */}
-      <section className="cta-section">
-        <div className="container cta-container">
+      <section className="cta-section-premium">
+        <div className="cta-premium-bg">
+          <img src="https://placehold.co/1920x800/111524/e5b97d?text=Authentic+African+Art" alt="African Art Background" />
+          <div className="cta-overlay"></div>
+        </div>
+        
+        <div className="container cta-container-premium">
           <motion.div 
-            className="cta-content"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            className="cta-glass-card"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <h2>DISCOVER AUTHENTIC AFRICAN ART</h2>
-            <p className="tagline">Explore our gallery or start a custom commission today.</p>
+            <div className="cta-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" stroke="var(--accent-gold)" strokeWidth="1.5" fill="none">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <h2>DISCOVER AUTHENTIC<br/>AFRICAN ART</h2>
+            <div className="gold-line-short mx-auto" style={{ margin: '1.5rem auto' }}></div>
+            <p className="tagline">Explore our curated gallery of premium artworks or commission a personalized masterpiece that reflects your vision.</p>
+            
             <div className="cta-buttons">
-              <Link to="/gallery" className="btn-primary" style={{ backgroundColor: '#fff' }}>SHOP NOW</Link>
-              <Link to="/commissions" className="btn-secondary" style={{ borderColor: '#fff', color: '#fff' }}>SCHEDULE CONSULTATION</Link>
+              <Link to="/gallery" className="btn-primary">SHOP THE GALLERY</Link>
+              <Link to="/commissions" className="btn-secondary">SCHEDULE CONSULTATION</Link>
             </div>
           </motion.div>
         </div>
