@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Color Palette */
+  --primary-dark: #1a1f3a;
+  --accent-gold: #d4a574;
+  --secondary-teal: #2d5f4f;
+  --bg-cream: #f5f3f0;
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  
+  /* Typography */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-tagline: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+  
+  /* Spacing & Layout */
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+  --container-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  color: var(--primary-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+button {
+  font-family: var(--font-heading);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.3s ease;
+}
+
+/* Typography Utilities */
+.tagline {
+  font-family: var(--font-tagline);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-teal {
+  color: var(--secondary-teal);
+}
+
+.text-light {
+  color: var(--text-light);
+}
+
+.uppercase-spaced {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Layout Utilities */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.bg-dark {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+}
+
+.bg-dark h1, .bg-dark h2, .bg-dark h3 {
+  color: var(--text-light);
+}
+
+/* Visual Elements */
+.gold-line {
+  height: 2px;
+  background-color: var(--accent-gold);
+  width: 100%;
+}
+
+.gold-line-short {
+  height: 2px;
+  background-color: var(--accent-gold);
+  width: 50px;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--accent-gold);
+  color: var(--primary-dark);
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.btn-primary:hover {
+  background-color: #c49463;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--accent-gold);
+  border: 2px solid var(--accent-gold);
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-gold);
+  color: var(--primary-dark);
+}
