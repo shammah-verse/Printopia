@@ -141,12 +141,12 @@
 }
 
 .social-links a {
-  color: var(--text-light);
+  color: var(--accent-gold);
   transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .social-links a:hover {
-  color: var(--accent-gold);
+  color: #ffffff;
   transform: translateY(-3px);
 }
 
