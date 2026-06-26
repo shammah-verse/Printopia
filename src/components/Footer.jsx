@@ -9,11 +9,11 @@ const Footer = () => {
       <div className="container footer-content">
         <div className="footer-section brand">
           <h2 className="logo">Printopia</h2>
-          <p className="tagline">Celebrate African Culture Through Art</p>
+          <p className="tagline">Curating Masterpieces, Elevating Spaces</p>
           <div className="contact-info">
-            <p>123 Gallery Row, Arts District</p>
-            <p>contact@printopia.com</p>
-            <p>+1 (555) 123-4567</p>
+            <p>Nairobi CBD, Kenya</p>
+            <p>marshallmathu84@gmail.com</p>
+            <p>0798480715</p>
           </div>
           <div className="social-links">
             <a href="#" aria-label="Instagram">

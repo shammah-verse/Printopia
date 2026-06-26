@@ -8,16 +8,18 @@ import './Home.css';
 const generateFeaturedProducts = () => {
   const products = [];
   const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
-  const categories = ["Original Painting", "Limited Edition", "Custom Piece", "Photography"];
+  const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
+  const prices = [300, 500, 3500, 5000];
   
   for (let i = 1; i <= 10; i++) {
+    const catIndex = i % categories.length;
     products.push({
       id: `art-00${i}`,
       title: `Curated Masterpiece ${i}`,
       artist: artists[i % artists.length],
-      category: categories[i % categories.length],
-      price: 250 + (i * 25),
-      currency: "USD",
+      category: categories[catIndex],
+      price: prices[catIndex],
+      currency: "KES",
       inStock: i % 4 !== 0,
       images: [`https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Masterpiece+${i}`]
     });
@@ -64,9 +66,9 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1>CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
+            <h1>CELEBRATE THE WORLD THROUGH ART</h1>
             <div className="gold-line-short"></div>
-            <p className="tagline">Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.</p>
+            <p className="tagline">Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across the globe.</p>
             <div className="hero-ctas">
               <Link to="/gallery" className="btn-primary">EXPLORE COLLECTION</Link>
             </div>
@@ -77,7 +79,7 @@ const Home = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
           >
-            <img src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" alt="Featured African Art" className="hero-image" />
+            <img src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" alt="Featured Art" className="hero-image" />
           </motion.div>
         </div>
       </section>

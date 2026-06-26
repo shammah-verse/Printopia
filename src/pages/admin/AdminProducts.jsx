@@ -5,16 +5,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 const generateMockProducts = () => {
   const products = [];
   const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
-  const categories = ["Original Painting", "Limited Edition", "Custom Piece", "Photography"];
+  const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
+  const prices = [300, 500, 3500, 5000];
   
   for (let i = 1; i <= 8; i++) { // Using 8 for demo purposes in admin
+    const catIndex = i % categories.length;
     products.push({
       id: `art-00${i}`,
       title: `Artwork Title ${i}`,
       artist: artists[i % artists.length],
-      category: categories[i % categories.length],
-      price: 200 + (i * 15),
-      currency: "USD",
+      category: categories[catIndex],
+      price: prices[catIndex],
+      currency: "KES",
       inStock: i % 5 !== 0,
       images: [`https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Artwork+${i}`]
     });
@@ -90,7 +92,7 @@ const AdminProducts = () => {
       const newProduct = {
         ...formData,
         id: `art-${Math.floor(Math.random() * 10000)}`,
-        currency: 'USD',
+        currency: 'KES',
         price: Number(formData.price),
         images: ['https://placehold.co/600x800/1a1f3a/FFF?text=New+Artwork']
       };
@@ -136,7 +138,7 @@ const AdminProducts = () => {
                 </td>
                 <td style={{ fontWeight: 500 }}>{product.title}</td>
                 <td>{product.artist}</td>
-                <td>{product.price} USD</td>
+                <td>{product.price} KES</td>
                 <td>
                   <span className={`status-badge ${product.inStock ? 'status-instock' : 'status-outofstock'}`}>
                     {product.inStock ? 'In Stock' : 'Out of Stock'}
@@ -194,15 +196,16 @@ const AdminProducts = () => {
                 <div className="form-row">
                   <div className="form-group" style={{ marginBottom: '1.5rem' }}>
                     <select name="category" value={formData.category} onChange={handleInputChange} className="w-100" style={{ background: 'transparent', border: 'none', borderBottom: '1px solid var(--border-color)', padding: '1rem 0 0.5rem', color: 'var(--text-dark)', outline: 'none' }}>
-                      <option value="Original Painting" style={{color: '#000'}}>Original Painting</option>
-                      <option value="Limited Edition" style={{color: '#000'}}>Limited Edition</option>
-                      <option value="Photography" style={{color: '#000'}}>Photography</option>
+                      <option value="Normal Print Art" style={{color: '#000'}}>Normal Print Art</option>
+                      <option value="Own Photo Print" style={{color: '#000'}}>Own Photo Print</option>
+                      <option value="Pencil & Painted Arts" style={{color: '#000'}}>Pencil & Painted Arts</option>
+                      <option value="Framed African Culture Art" style={{color: '#000'}}>Framed African Culture Art</option>
                     </select>
                     <label className="active-label" style={{ top: '-0.5rem', fontSize: '0.75rem' }}>Category</label>
                   </div>
                   <div className="form-group" style={{ marginBottom: '1.5rem' }}>
                     <input type="number" name="price" value={formData.price} onChange={handleInputChange} placeholder=" " required min="0" />
-                    <label className={formData.price ? 'active-label' : ''}>Price (USD)</label>
+                    <label className={formData.price ? 'active-label' : ''}>Price (KES)</label>
                   </div>
                 </div>
 

@@ -141,6 +141,7 @@ const Commissions = () => {
                           <option value="Oil">Oil on Canvas</option>
                           <option value="Mixed Media">Mixed Media</option>
                           <option value="Charcoal">Charcoal / Pencil</option>
+                          <option value="Board Print">Board Print</option>
                           <option value="Digital">Digital Art</option>
                         </select>
                         <label className="active-label">Preferred Medium</label>

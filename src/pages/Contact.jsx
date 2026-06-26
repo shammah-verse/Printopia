@@ -83,7 +83,7 @@ const Contact = () => {
                 </div>
                 <div className="info-content">
                   <h4>Phone</h4>
-                  <p>+234 (0) 800 123 4567<br/>Mon-Fri, 9am - 6pm WAT</p>
+                  <p>0798480715<br/>Mon-Fri, 9am - 6pm EAT</p>
                 </div>
               </div>
               
@@ -96,7 +96,7 @@ const Contact = () => {
                 </div>
                 <div className="info-content">
                   <h4>Email</h4>
-                  <p>inquiries@printopia.com<br/>curator@printopia.com</p>
+                  <p>marshallmathu84@gmail.com</p>
                 </div>
               </div>
             </motion.div>

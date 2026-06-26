@@ -72,7 +72,7 @@ const ProductCard = ({ product }) => {
 
       <div className="card-details">
         <h3 className="card-title">{product.title}</h3>
-        <p className="card-artist">by {product.artist}</p>
+        
         <div className="card-footer">
           <p className="card-price">{product.price} {product.currency}</p>
           {!product.inStock && <span className="card-stock-badge">OUT OF STOCK</span>}

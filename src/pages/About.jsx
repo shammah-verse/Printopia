@@ -24,7 +24,7 @@ const About = () => {
         >
           <h4 className="uppercase-spaced text-gold">The Printopia Vision</h4>
           <h1>OUR STORY</h1>
-          <p className="tagline">Elevating authentic African artistry on the global stage.</p>
+          <p className="tagline">Elevating authentic artistry on the global stage.</p>
         </motion.div>
       </section>
 
@@ -59,9 +59,9 @@ const About = () => {
                 "My work is a bridge between the ancient traditions of my ancestors and the pulsating rhythm of modern life. I paint to preserve our stories, translating oral histories into vivid, tangible textures."
               </p>
               <p className="spotlight-desc">
-                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, her pieces bring warmth and profound cultural narrative to any contemporary space.
+                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, his pieces bring warmth and profound cultural narrative to any contemporary space.
               </p>
-              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HER COLLECTION</Link>
+              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HIS COLLECTION</Link>
             </motion.div>
           </div>
         </div>
@@ -109,7 +109,7 @@ const About = () => {
                 </svg>
               </div>
               <h3>Global Accessibility</h3>
-              <p>We bridge the gap between contemporary African artists and international collectors with fully-insured, white-glove complimentary shipping worldwide.</p>
+              <p>We bridge the gap between contemporary artists and international collectors with fully-insured, white-glove complimentary shipping worldwide.</p>
             </motion.div>
             
             <motion.div 
