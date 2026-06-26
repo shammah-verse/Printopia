@@ -1,16 +1,63 @@
-# React + Vite
+# Printopia - Premium African-Themed Art E-commerce Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Welcome to the frontend repository for Printopia, a high-end e-commerce platform dedicated to celebrating African culture through art. This project is built to deliver a gallery-quality aesthetic while maintaining robust e-commerce functionality.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 18
+- **Build Tool:** Vite
+- **Styling:** Vanilla CSS (following a strict Design System)
+- **Routing:** React Router v6
+- **State Management:** React Context API
+- **Animations:** Framer Motion & CSS Transitions
 
-## React Compiler
+## 🎨 Design System
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The application uses a custom premium design system implemented in `src/index.css`.
+- **Primary Dark:** Deep charcoal/navy (`#1a1f3a`)
+- **Accent Gold:** Gold/Copper (`#d4a574`)
+- **Secondary Teal:** Deep teal/forest green (`#2d5f4f`)
+- **Background:** Off-white/cream (`#f5f3f0`)
+- **Typography:** Montserrat (Headings & Body), Playfair Display (Taglines)
 
-## Expanding the Oxlint configuration
+## 📁 Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── assets/          # Images and static assets
+├── components/      # Reusable UI components (Header, Footer, ProductCard)
+├── context/         # React Context (ShopContext for Cart/Wishlist)
+├── pages/           # Route-level components (Home, Gallery, Commissions)
+├── App.jsx          # Root component with routing layout
+├── main.jsx         # Entry point
+└── index.css        # Global design system & variables
+```
+
+## 🛠️ Setup Instructions
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Not-A-Phony/Printopia.git
+   cd Printopia
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+## 🔗 Backend Integration
+
+This frontend is designed to be easily integrated with a Spring Boot backend. 
+- The `ShopContext` acts as the central state manager where API calls (via `fetch` or `axios`) should be injected.
+- The `ProductCard` component currently uses mock JSON data matching the expected schema from the backend. 
+- Environmental variables (like API endpoints) should be added to a `.env.local` file (which is safely ignored from version control).
+
+## 📄 License
+
+This project is proprietary and confidential.
