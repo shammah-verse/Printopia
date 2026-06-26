@@ -7,6 +7,8 @@ import Toast from './components/Toast';
 import Home from './pages/Home';
 import Gallery from './pages/Gallery';
 import Commissions from './pages/Commissions';
+import Cart from './pages/Cart';
+import Wishlist from './pages/Wishlist';
 import './App.css';
 
 const AnimatedRoutes = () => {
@@ -18,6 +20,8 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<Home />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/commissions" element={<Commissions />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
       </Routes>

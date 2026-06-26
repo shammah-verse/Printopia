@@ -14,26 +14,10 @@
   height: 80px;
 }
 
-.nav-left {
-  display: flex;
-  gap: 1.5rem;
-  flex: 1;
-}
-
-.nav-link {
-  color: #a0a0a0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-.nav-link:hover {
-  color: var(--text-light);
-}
-
 .logo-container {
   flex: 1;
-  text-align: center;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .logo {
@@ -49,6 +33,24 @@
   color: var(--accent-gold);
 }
 
+.nav-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.nav-link:hover {
+  color: var(--text-light);
+}
+
 .nav-right {
   display: flex;
   justify-content: flex-end;
@@ -58,6 +60,29 @@
 
 .icon-btn {
   color: var(--text-light);
+  display: flex;
+  align-items: center;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.icon-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-gold);
+  color: var(--primary-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
 }
 
 .icon-btn:hover {
@@ -69,4 +94,10 @@
   height: 2px;
   background-color: var(--accent-gold);
   width: 100%;
+}
+
+@media (max-width: 768px) {
+  .nav-center {
+    display: none;
+  }
 }
