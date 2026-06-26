@@ -87,7 +87,13 @@ const Home = () => {
           </div>
           
           <div className="features-grid">
-            <div className="feature-card">
+            <motion.div 
+              className="feature-card"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: 0.1 }}
+            >
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" width="32" height="32" stroke="var(--accent-gold)" strokeWidth="2" fill="none">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -95,9 +101,15 @@ const Home = () => {
               </div>
               <h3>Authentic Heritage</h3>
               <p>Each piece celebrates African traditions, created by artists honoring cultural significance.</p>
-            </div>
+            </motion.div>
             
-            <div className="feature-card">
+            <motion.div 
+              className="feature-card"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: 0.2 }}
+            >
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" width="32" height="32" stroke="var(--accent-gold)" strokeWidth="2" fill="none">
                   <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
@@ -108,9 +120,15 @@ const Home = () => {
               </div>
               <h3>Custom Commissions</h3>
               <p>Work directly with artists to create personalized pieces reflecting your vision and style.</p>
-            </div>
+            </motion.div>
             
-            <div className="feature-card">
+            <motion.div 
+              className="feature-card"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: 0.3 }}
+            >
               <div className="feature-icon">
                 <svg viewBox="0 0 24 24" width="32" height="32" stroke="var(--accent-gold)" strokeWidth="2" fill="none">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -118,7 +136,7 @@ const Home = () => {
               </div>
               <h3>Quality & Craftsmanship</h3>
               <p>Premium materials and meticulous attention to detail in every artwork.</p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -131,11 +149,17 @@ const Home = () => {
             <div className="gold-line-short"></div>
           </div>
           
-          <div className="product-grid">
+          <motion.div 
+            className="product-grid"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, staggerChildren: 0.1 }}
+          >
             {featuredProducts.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}
-          </div>
+          </motion.div>
           
           <div className="text-center" style={{ marginTop: '3rem' }}>
             <Link to="/gallery" className="btn-secondary">VIEW FULL GALLERY</Link>
@@ -146,14 +170,20 @@ const Home = () => {
       {/* CTA Section */}
       <section className="cta-section">
         <div className="container cta-container">
-          <div className="cta-content">
+          <motion.div 
+            className="cta-content"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
             <h2>DISCOVER AUTHENTIC AFRICAN ART</h2>
             <p className="tagline">Explore our gallery or start a custom commission today.</p>
             <div className="cta-buttons">
               <Link to="/gallery" className="btn-primary" style={{ backgroundColor: '#fff' }}>SHOP NOW</Link>
               <Link to="/commissions" className="btn-secondary" style={{ borderColor: '#fff', color: '#fff' }}>SCHEDULE CONSULTATION</Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>
