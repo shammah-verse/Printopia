@@ -62,23 +62,38 @@ const Home = () => {
           <div className="hero-overlay"></div>
         </div>
         <div className="container hero-container">
+          
           <motion.div 
-            className="hero-content text-center mx-auto"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="hero-content"
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            style={{ maxWidth: '800px', position: 'relative', zIndex: 2 }}
+            style={{ flex: 1, maxWidth: '600px' }}
           >
-            <h1 style={{ fontSize: '4.5rem', color: '#fff' }}>CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
-            <div className="gold-line-short mx-auto" style={{ margin: '2rem auto' }}></div>
-            <p className="tagline" style={{ color: 'rgba(255,255,255,0.9)', marginBottom: '3rem' }}>
+            <h1 className="hero-title">CELEBRATE AFRICAN CULTURE THROUGH ART</h1>
+            <div className="gold-line-short hero-line"></div>
+            <p className="tagline hero-subtitle">
               Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across Africa.
             </p>
-            <div className="hero-ctas" style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
+            <div className="hero-ctas">
               <Link to="/gallery" className="btn-primary">EXPLORE COLLECTION</Link>
               <Link to="/commissions" className="btn-secondary" style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#fff' }}>CUSTOM ART</Link>
             </div>
           </motion.div>
+
+          <motion.div 
+            className="hero-image-wrapper"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <img 
+              src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" 
+              alt="Featured African Art" 
+              className="hero-image-floating"
+            />
+          </motion.div>
+
         </div>
       </section>
 

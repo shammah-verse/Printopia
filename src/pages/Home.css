@@ -54,6 +54,49 @@
 .hero-container {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  width: 100%;
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  color: #fff;
+  text-align: left;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.hero-line {
+  margin: 0 0 2rem 0;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: flex-start;
+}
+
+.hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-image-floating {
+  max-width: 100%;
+  height: 600px;
+  object-fit: cover;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Why Choose Us */
@@ -296,21 +339,49 @@
 }
 
 @media (max-width: 992px) {
-  .hero-content h1 {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+  
+  .hero-title {
     font-size: 3.5rem !important;
+    text-align: center !important;
+  }
+  
+  .hero-subtitle {
+    text-align: center !important;
+  }
+  
+  .hero-line {
+    margin: 0 auto 2rem auto !important;
+  }
+  
+  .hero-ctas {
+    justify-content: center !important;
+  }
+  
+  .hero-image-wrapper {
+    justify-content: center;
+  }
+  
+  .hero-image-floating {
+    height: 400px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
     min-height: 100vh;
+    padding: 6rem 0 4rem;
   }
   
-  .hero-content h1 {
+  .hero-title {
     font-size: 2.5rem !important;
   }
   
-  .hero-content .tagline {
+  .hero-subtitle {
     font-size: 1.1rem !important;
   }
   
