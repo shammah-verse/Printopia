@@ -25,11 +25,7 @@ const ProductCard = ({ product }) => {
       onClick={handleCardClick}
     >
       <div className="card-image-wrapper">
-        {product.category && (
-          <div className="card-badge glass-panel-light">
-            {product.category}
-          </div>
-        )}
+
         
         <img 
           src={product.images ? product.images[0] : `https://placehold.co/600x800/111524/e5b97d?text=Artwork`} 
