@@ -12,14 +12,14 @@
 }
 
 .bg-light {
-  background-color: #f9f8f6;
+  background-color: var(--bg-cream);
 }
 
 /* Hero Section */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 8rem 0 6rem;
+  padding: 10rem 0 8rem;
 }
 
 .hero::after {
@@ -48,9 +48,10 @@
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
-  line-height: 1.1;
+  font-size: 4.5rem;
+  line-height: 1.05;
   margin-bottom: 1.5rem;
+  letter-spacing: -1px;
 }
 
 .hero-content .tagline {
@@ -67,9 +68,11 @@
 
 .hero-image {
   max-width: 100%;
-  height: auto;
-  border-radius: 2px;
-  box-shadow: -15px 15px 0 var(--accent-gold);
+  height: 700px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.15);
 }
 
 /* Why Choose Us */
@@ -82,15 +85,17 @@
 
 .feature-card {
   text-align: center;
-  padding: 2.5rem;
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  transition: transform 0.3s ease;
+  padding: 3.5rem 2rem;
+  background: var(--bg-cream);
+  border: 1px solid rgba(0,0,0,0.03);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .feature-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  border-color: rgba(229, 185, 125, 0.2);
 }
 
 .feature-icon {

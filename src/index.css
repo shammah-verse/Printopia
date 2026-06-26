@@ -1,25 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
-  /* Color Palette */
-  --primary-dark: #1a1f3a;
-  --accent-gold: #d4a574;
-  --secondary-teal: #2d5f4f;
-  --bg-cream: #f5f3f0;
-  --text-dark: #333333;
+  /* Premium Cinematic Color Palette */
+  --primary-dark: #111524;
+  --accent-gold: #e5b97d; /* Slightly brighter, elegant gold */
+  --secondary-teal: #234b3e;
+  --bg-cream: #faf9f6; /* Very subtle off-white for light areas */
+  --bg-darker: #0a0d16;
+  --text-dark: #1a1a1a;
   --text-light: #ffffff;
+  --text-muted: #888888;
   
   /* Typography */
-  --font-heading: 'Montserrat', sans-serif;
-  --font-tagline: 'Playfair Display', serif;
-  --font-body: 'Montserrat', sans-serif;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-tagline: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
   
   /* Spacing & Layout */
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 2rem;
   --spacing-xl: 4rem;
-  --container-width: 1200px;
+  --container-width: 1400px; /* Wider for cinematic feel */
 }
 
 * {
@@ -34,51 +36,50 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: var(--spacing-md);
   color: var(--primary-dark);
+  line-height: 1.2;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: color 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 button {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   cursor: pointer;
   border: none;
   background: none;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* Typography Utilities */
 .tagline {
   font-family: var(--font-tagline);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
-.text-gold {
-  color: var(--accent-gold);
-}
-
-.text-teal {
-  color: var(--secondary-teal);
-}
-
-.text-light {
-  color: var(--text-light);
-}
+.text-gold { color: var(--accent-gold); }
+.text-teal { color: var(--secondary-teal); }
+.text-light { color: var(--text-light); }
+.text-center { text-align: center; }
 
 .uppercase-spaced {
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 /* Layout Utilities */
@@ -89,7 +90,7 @@ button {
 }
 
 .section {
-  padding: var(--spacing-xl) 0;
+  padding: 8rem 0;
 }
 
 .bg-dark {
@@ -101,41 +102,84 @@ button {
   color: var(--text-light);
 }
 
+.bg-dark .tagline {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 /* Visual Elements */
 .gold-line {
-  height: 2px;
-  background-color: var(--accent-gold);
+  height: 1px;
+  background-color: rgba(229, 185, 125, 0.5);
   width: 100%;
 }
 
 .gold-line-short {
   height: 2px;
   background-color: var(--accent-gold);
-  width: 50px;
+  width: 60px;
   margin-bottom: var(--spacing-md);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel-dark {
+  background: rgba(17, 21, 36, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 185, 125, 0.15);
 }
 
 /* Buttons */
 .btn-primary {
   background-color: var(--accent-gold);
   color: var(--primary-dark);
-  padding: 0.8rem 1.5rem;
-  font-weight: 600;
-  border-radius: 2px;
+  padding: 1rem 2.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
 }
 
 .btn-primary:hover {
-  background-color: #c49463;
+  background-color: #c49a65;
   transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
 .btn-secondary {
   background-color: transparent;
   color: var(--accent-gold);
-  border: 2px solid var(--accent-gold);
-  padding: 0.8rem 1.5rem;
-  font-weight: 600;
-  border-radius: 2px;
+  border: 1px solid var(--accent-gold);
+  padding: 1rem 2.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 0;
 }
 
 .btn-secondary:hover {
