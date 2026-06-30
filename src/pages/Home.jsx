@@ -4,6 +4,20 @@ import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import './Home.css';
 
+import heroImg from '../assets/three.jpg';
+import img1 from '../assets/art23.jpg';
+import img2 from '../assets/art22.jpg';
+import img3 from '../assets/art25.jpg';
+import img4 from '../assets/15teen.jpg';
+import img5 from '../assets/five.jpg';
+import img6 from '../assets/art26.jpg';
+import img7 from '../assets/seven.jpg';
+import img8 from '../assets/eight.jpg';
+import img9 from '../assets/nine.jpg';
+import img10 from '../assets/art10.jpg';
+
+const specificImages = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10];
+
 // Generate exactly 10 mock data products for featured collections
 const generateFeaturedProducts = () => {
   const products = [];
@@ -21,7 +35,7 @@ const generateFeaturedProducts = () => {
       price: prices[catIndex],
       currency: "KES",
       inStock: i % 4 !== 0,
-      images: [`https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Masterpiece+${i}`]
+      images: [specificImages[i - 1] || `https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Masterpiece+${i}`]
     });
   }
   return products;
@@ -79,7 +93,7 @@ const Home = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
           >
-            <img src="https://placehold.co/800x1000/2d5f4f/d4a574?text=Featured+Art" alt="Featured Art" className="hero-image" />
+            <img src={heroImg} alt="Featured Art" className="hero-image" />
           </motion.div>
         </div>
       </section>
