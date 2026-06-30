@@ -1,34 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const imagesMap = import.meta.glob('../../assets/*.{jpg,png,jpeg}', { eager: true, query: '?url', import: 'default' });
-const allAssets = Object.values(imagesMap).filter(url => typeof url === 'string' && !url.includes('hero.png'));
-
-// Mock data generator matching Gallery
-const generateMockProducts = () => {
-  const products = [];
-  const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
-  const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
-  const prices = [300, 500, 3500, 5000];
-  
-  for (let i = 1; i <= 8; i++) { // Using 8 for demo purposes in admin
-    const catIndex = i % categories.length;
-    products.push({
-      id: `art-00${i}`,
-      title: `Artwork Title ${i}`,
-      artist: artists[i % artists.length],
-      category: categories[catIndex],
-      price: prices[catIndex],
-      currency: "KES",
-      inStock: i % 5 !== 0,
-      images: [allAssets[(i - 1) % allAssets.length] || `https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Artwork+${i}`]
-    });
-  }
-  return products;
-};
+import { allProducts as initialProducts } from '../../utils/mockData';
 
 const AdminProducts = () => {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(initialProducts);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   
@@ -41,9 +17,6 @@ const AdminProducts = () => {
     inStock: true
   });
 
-  useEffect(() => {
-    setProducts(generateMockProducts());
-  }, []);
 
   const openModal = (product = null) => {
     if (product) {

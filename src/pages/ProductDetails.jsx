@@ -4,27 +4,7 @@ import { motion } from 'framer-motion';
 import { useShop } from '../context/ShopContext';
 import './ProductDetails.css';
 
-// Mock data fetcher
-const getProductById = (id) => {
-  // In a real app, this would fetch from an API or central state.
-  // We'll mock a generic product response if it matches the pattern or return null.
-  return {
-    id: id,
-    title: id.includes('sim') ? 'Echoes of the Ancestors' : 'Artwork Title',
-    artist: 'Amara Okafor',
-    category: 'Original Painting',
-    price: 340,
-    currency: 'USD',
-    inStock: true,
-    description: 'This stunning piece captures the vibrant essence of cultural heritage through bold brushstrokes and a masterful command of color. The intertwining geometric patterns represent the unbroken lineage of generations past, while the rich, earthy palette evokes the warmth of the motherland. Hand-painted on premium canvas, this artwork serves as both a focal point and a conversation starter for any sophisticated space.',
-    dimensions: '60cm x 80cm (24" x 31")',
-    medium: 'Acrylic and Gold Leaf on Canvas',
-    images: [
-      `https://placehold.co/800x1000/111524/e5b97d?text=Artwork+View+1`,
-      `https://placehold.co/800x1000/234b3e/faf9f6?text=Artwork+View+2`
-    ]
-  };
-};
+import { getProductById } from '../utils/mockData';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -91,10 +71,10 @@ const ProductDetails = () => {
         <div className="details-info">
           <p className="details-category uppercase-spaced">{product.category}</p>
           <h1 className="details-title">{product.title}</h1>
-          <p className="details-artist tagline">by {product.artist}</p>
+          <p className="details-artist tagline">{product.artist}</p>
           
           <div className="details-price-row">
-            <p className="details-price">{product.price} {product.currency}</p>
+            <p className="details-price">{product.price} KSH</p>
             <span className={`details-status ${product.inStock ? 'text-teal' : 'text-muted'}`}>
               {product.inStock ? 'AVAILABLE' : 'MADE TO ORDER'}
             </span>
@@ -116,8 +96,8 @@ const ProductDetails = () => {
               <span className="spec-value">{product.dimensions}</span>
             </div>
             <div className="spec-row">
-              <span className="spec-label">Authenticity</span>
-              <span className="spec-value">Signed by artist, includes Certificate of Authenticity</span>
+              <span className="spec-label">Provenance</span>
+              <span className="spec-value">Curated original piece, verified by the Printopia Gallery Archive</span>
             </div>
           </div>
 

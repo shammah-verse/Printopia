@@ -4,44 +4,10 @@ import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import './Home.css';
 
+import { allProducts } from '../utils/mockData';
 import heroImg from '../assets/three.jpg';
-import img1 from '../assets/art23.jpg';
-import img2 from '../assets/art22.jpg';
-import img3 from '../assets/art25.jpg';
-import img4 from '../assets/15teen.jpg';
-import img5 from '../assets/five.jpg';
-import img6 from '../assets/art26.jpg';
-import img7 from '../assets/seven.jpg';
-import img8 from '../assets/eight.jpg';
-import img9 from '../assets/nine.jpg';
-import img10 from '../assets/art10.jpg';
 
-const specificImages = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10];
-
-// Generate exactly 10 mock data products for featured collections
-const generateFeaturedProducts = () => {
-  const products = [];
-  const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
-  const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
-  const prices = [300, 500, 3500, 5000];
-  
-  for (let i = 1; i <= 10; i++) {
-    const catIndex = i % categories.length;
-    products.push({
-      id: `art-00${i}`,
-      title: `Curated Masterpiece ${i}`,
-      artist: artists[i % artists.length],
-      category: categories[catIndex],
-      price: prices[catIndex],
-      currency: "KES",
-      inStock: i % 4 !== 0,
-      images: [specificImages[i - 1] || `https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Masterpiece+${i}`]
-    });
-  }
-  return products;
-};
-
-const featuredProducts = generateFeaturedProducts();
+const featuredProducts = allProducts.slice(0, 10);
 
 const faqData = [
   {

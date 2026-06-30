@@ -2,33 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 
-const imagesMap = import.meta.glob('../assets/*.{jpg,png,jpeg}', { eager: true, query: '?url', import: 'default' });
-const allAssets = Object.values(imagesMap).filter(url => typeof url === 'string' && !url.includes('hero.png'));
+import { allProducts } from '../utils/mockData';
 
-// Generate mock data for pagination
-const generateMockProducts = () => {
-  const products = [];
-  const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
-  const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
-  const prices = [300, 500, 3500, 5000];
-  
-  for (let i = 1; i <= 24; i++) {
-    const catIndex = i % categories.length;
-    products.push({
-      id: `art-00${i}`,
-      title: `Artwork Title ${i}`,
-      artist: artists[i % artists.length],
-      category: categories[catIndex],
-      price: prices[catIndex],
-      currency: "KES",
-      inStock: i % 5 !== 0,
-      images: [allAssets[(i - 1) % allAssets.length] || `https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Artwork+${i}`]
-    });
-  }
-  return products;
-};
 
-const allProducts = generateMockProducts();
 const ITEMS_PER_PAGE = 10;
 
 const Gallery = () => {
