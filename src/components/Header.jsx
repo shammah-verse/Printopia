@@ -32,6 +32,7 @@ const Header = () => {
           <Link to="/commissions" className="nav-link">CUSTOM ART</Link>
           <Link to="/about" className="nav-link">ABOUT</Link>
           <Link to="/contact" className="nav-link">CONTACT</Link>
+          <Link to="/join" className="nav-link" style={{ color: 'var(--accent-gold)' }}>SELL YOUR ART</Link>
         </nav>
         
         <div className="nav-right">
@@ -132,6 +133,7 @@ const Header = () => {
                 <Link to="/commissions" className="mobile-nav-link">CUSTOM ART</Link>
                 <Link to="/about" className="mobile-nav-link">ABOUT</Link>
                 <Link to="/contact" className="mobile-nav-link">CONTACT</Link>
+                <Link to="/join" className="mobile-nav-link" style={{ color: 'var(--accent-gold)' }}>SELL YOUR ART</Link>
               </nav>
             </motion.div>
           </>

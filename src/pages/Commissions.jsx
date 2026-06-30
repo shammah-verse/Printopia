@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import './Commissions.css';
 
 const Commissions = () => {
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const artistParam = queryParams.get('artist');
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -44,7 +49,7 @@ const Commissions = () => {
           transition={{ duration: 0.8 }}
         >
           <h4 className="uppercase-spaced text-gold">Bespoke Creations</h4>
-          <h1>CUSTOM ART</h1>
+          <h1>{artistParam ? `COMMISSION ${artistParam.toUpperCase()}` : 'CUSTOM ART'}</h1>
           <p className="tagline">Commission a personalized masterpiece that reflects your unique vision and style.</p>
         </motion.div>
       </section>
@@ -100,7 +105,7 @@ const Commissions = () => {
             {/* Right Column: Form */}
             <div className="commissions-form-wrapper">
               <div className="premium-form-card">
-                <h3>REQUEST A COMMISSION</h3>
+                <h3>{artistParam ? `REQUEST FROM ${artistParam.toUpperCase()}` : 'REQUEST A COMMISSION'}</h3>
                 
                 {submitted ? (
                   <motion.div 

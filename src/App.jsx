@@ -20,6 +20,10 @@ import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminOrders from './pages/admin/AdminOrders';
+import JoinArtist from './pages/JoinArtist';
+import ArtistPortfolio from './pages/ArtistPortfolio';
+import VendorLayout from './pages/vendor/VendorLayout';
+import VendorDashboard from './pages/vendor/VendorDashboard';
 import PlaceholderPage from './pages/PlaceholderPage';
 import './App.css';
 
@@ -38,6 +42,8 @@ const AnimatedRoutes = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/artists" element={<About />} />
+        <Route path="/artist/:name" element={<ArtistPortfolio />} />
+        <Route path="/join" element={<JoinArtist />} />
         <Route path="/faq" element={<Home />} />
         <Route path="/shipping" element={<Shipping />} />
         <Route path="/returns" element={<Returns />} />
@@ -50,6 +56,13 @@ const AnimatedRoutes = () => {
           <Route path="products" element={<AdminProducts />} />
           <Route path="orders" element={<AdminOrders />} />
         </Route>
+
+        {/* Vendor Routes */}
+        <Route path="/vendor" element={<VendorLayout />}>
+          <Route index element={<VendorDashboard />} />
+          <Route path="portfolio" element={<PlaceholderPage title="My Portfolio" />} />
+          <Route path="commissions" element={<PlaceholderPage title="Commission Requests" />} />
+        </Route>
         
         {/* Fallback route */}
         <Route path="*" element={<Home />} />
@@ -60,7 +73,7 @@ const AnimatedRoutes = () => {
 
 const MainLayout = ({ children }) => {
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin = location.pathname.startsWith('/admin') || location.pathname.startsWith('/vendor');
 
   if (isAdmin) {
     return <AnimatedRoutes />;
