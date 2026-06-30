@@ -34,7 +34,7 @@ const Commissions = () => {
       {/* Hero Section */}
       <section className="commissions-hero">
         <div className="commissions-hero-bg">
-          <img src="https://placehold.co/1920x800/111524/e5b97d?text=Artist+Studio" alt="Artist Studio" />
+          <img src="https://placehold.co/1920x800/111524/e5b97d?text=Printopia" alt="Printopia" />
           <div className="commissions-hero-overlay"></div>
         </div>
         <motion.div 

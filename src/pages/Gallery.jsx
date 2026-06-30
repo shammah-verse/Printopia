@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 
+const imagesMap = import.meta.glob('../assets/*.{jpg,png,jpeg}', { eager: true, query: '?url', import: 'default' });
+const allAssets = Object.values(imagesMap).filter(url => typeof url === 'string' && !url.includes('hero.png'));
+
 // Generate mock data for pagination
 const generateMockProducts = () => {
   const products = [];
@@ -19,7 +22,7 @@ const generateMockProducts = () => {
       price: prices[catIndex],
       currency: "KES",
       inStock: i % 5 !== 0,
-      images: [`https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Artwork+${i}`]
+      images: [allAssets[(i - 1) % allAssets.length] || `https://placehold.co/600x800/${i % 2 === 0 ? '1a1f3a' : '2d5f4f'}/FFF?text=Artwork+${i}`]
     });
   }
   return products;
