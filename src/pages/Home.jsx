@@ -12,7 +12,7 @@ const featuredProducts = allProducts.slice(0, 10);
 const faqData = [
   {
     question: "Do you ship internationally?",
-    answer: "Yes, we provide complimentary global shipping on all orders over $500. Each artwork is securely crated, fully insured, and tracked until it arrives safely at your door."
+    answer: "Currently, our shipping is exclusive to Kenya, with complimentary delivery on all orders. Each artwork is securely crated and fully insured."
   },
   {
     question: "Are the artworks framed?",

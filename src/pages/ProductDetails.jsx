@@ -122,7 +122,7 @@ const ProductDetails = () => {
           
           <div className="shipping-notice">
             <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-            <span>Complimentary global shipping on orders over $500. Securely crated and insured.</span>
+            <span>Complimentary shipping within Kenya. Securely crated and insured.</span>
           </div>
         </div>
       </div>

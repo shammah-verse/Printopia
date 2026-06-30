@@ -32,6 +32,17 @@ const dimensions = [
   'A4 Standard',
   'A3 Standard'
 ];
+const creativeTitles = [
+  "Echoes of Eternity", "Silent Whispers", "Golden Horizon", 
+  "Urban Rhythm", "Ancestral Voices", "Crimson Dawn", 
+  "Midnight Serenade", "Azure Dreams", "Desert Mirage", 
+  "Ethereal Glow", "Hidden Treasures", "Sacred Geometry",
+  "Winds of Change", "Mystic Harmony", "Radiant Soul",
+  "Shadows and Light", "Timeless Beauty", "Vibrant Tapestry",
+  "Celestial Dance", "Earthly Roots", "Ocean's Song",
+  "Spiritual Journey", "Modern Genesis", "Abstract Vision",
+  "Cultural Heritage", "Nature's Palette"
+];
 
 export const allProducts = allAssets.map((assetUrl, index) => {
   const i = index + 1;
@@ -41,7 +52,7 @@ export const allProducts = allAssets.map((assetUrl, index) => {
 
   return {
     id: `art-00${i}`,
-    title: `Curated Masterpiece ${i}`,
+    title: creativeTitles[i % creativeTitles.length],
     artist: artists[i % artists.length],
     category: categories[catIndex],
     price: prices[catIndex],
