@@ -46,9 +46,9 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1>CELEBRATE THE WORLD THROUGH ART</h1>
+            <h1>CURATING MASTERPIECES, ELEVATING SPACES</h1>
             <div className="gold-line-short"></div>
-            <p className="tagline">Handcrafted, authentic pieces with stories to tell. Direct from visionary artists across the globe.</p>
+            <p className="tagline">Discover exclusive, original artworks from visionary creators. Transform your environment with pieces that resonate with profound beauty and artistic depth.</p>
             <div className="hero-ctas">
               <Link to="/gallery" className="btn-primary">EXPLORE COLLECTION</Link>
             </div>
