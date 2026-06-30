@@ -36,7 +36,6 @@ const Footer = () => {
           <ul>
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/commissions">Custom Art</Link></li>
-            <li><Link to="/join">Sell Your Art</Link></li>
             <li><Link to="/artists">Our Artists</Link></li>
             <li><Link to="/about">About Us</Link></li>
           </ul>

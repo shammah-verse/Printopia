@@ -72,14 +72,6 @@ const ProductCard = ({ product }) => {
 
       <div className="card-details">
         <h3 className="card-title">{product.title}</h3>
-        <p className="card-artist" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
-          <button 
-            onClick={(e) => { e.stopPropagation(); navigate(`/artist/${encodeURIComponent(product.artist.replace(/\s+/g, '-').toLowerCase())}`); }}
-            style={{ background: 'none', border: 'none', color: 'inherit', padding: 0, cursor: 'pointer', textDecoration: 'underline' }}
-          >
-            {product.artist}
-          </button>
-        </p>
         
         <div className="card-footer">
           <p className="card-price">{product.price} {product.currency}</p>

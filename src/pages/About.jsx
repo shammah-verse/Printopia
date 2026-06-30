@@ -52,16 +52,16 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <h4 className="uppercase-spaced text-gold">A Hub for Creators</h4>
-              <h2>EMPOWERING INDEPENDENT ARTISTS</h2>
+              <h4 className="uppercase-spaced text-gold">Behind the Canvas</h4>
+              <h2>MEET AMARA OKAFOR</h2>
               <div className="gold-line-short" style={{ margin: '1.5rem 0' }}></div>
-              <p className="spotlight-bio" style={{ fontStyle: 'normal' }}>
-                Printopia is a curated marketplace where art enthusiasts can discover and purchase original works from talented artists while supporting independent creativity. 
+              <p className="spotlight-bio">
+                "My work is a bridge between the ancient traditions of my ancestors and the pulsating rhythm of modern life. I paint to preserve our stories, translating oral histories into vivid, tangible textures."
               </p>
               <p className="spotlight-desc">
-                The platform also empowers creators with a dedicated commissions portal, enabling them to showcase their portfolios, accept custom requests, and build a sustainable business around their craft.
+                Amara's award-winning portfolio explores themes of identity, diaspora, and resilience. Using a mixture of acrylics, natural earth pigments, and gold leaf, his pieces bring warmth and profound cultural narrative to any contemporary space.
               </p>
-              <Link to="/join" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>JOIN AS AN ARTIST</Link>
+              <Link to="/artists" className="btn-secondary" style={{ marginTop: '2rem', display: 'inline-block' }}>EXPLORE HIS COLLECTION</Link>
             </motion.div>
           </div>
         </div>
