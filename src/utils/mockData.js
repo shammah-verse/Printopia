@@ -17,7 +17,7 @@ export const allAssets = [...explicitImages, ...otherImages];
 
 const artists = ["Amara Okafor", "Chidi Eze", "Nneka Diallo", "Kwame Mensah", "Zainab Ali"];
 const categories = ["Normal Print Art", "Own Photo Print", "Pencil & Painted Arts", "Framed African Culture Art"];
-const prices = [300, 500, 3500, 5000];
+const prices = [1200, 2500, 3500, 5000];
 const descriptions = [
   "A breathtaking exploration of texture and light, bringing a vibrant cultural story to life on canvas.",
   "This piece captures a fleeting moment of serene beauty, immortalized through masterful technique.",
